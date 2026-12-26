@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Studio Audio & Dynamic Timing Pipeline for Gemini 4 Neon Keynote.
-1. Generates 8 keynote voiceover clips via edge-tts (or synthetic fallback in offline test).
+1. Generates 8 keynote voiceover clips via edge-tts (with retry + voice fallback + gTTS fallback).
 2. Measures real audio duration of every scene via ffprobe.
 3. Computes exact TransitionSeries frame math and writes src/timing.json.
 4. Synthesizes studio-grade stereo ambient electronic BGM + frame-accurate SFX track.
@@ -22,9 +22,11 @@ FPS = 60
 TRANSITION_FRAMES = 20
 SAMPLE_RATE = 48000
 
-VOICE = "en-US-AndrewMultilingualNeural"
-VOICE_RATE = "-2%"
-VOICE_PITCH = "-2Hz"
+VOICES = [
+    ("en-US-AndrewMultilingualNeural", "-2%", "-2Hz"),
+    ("en-US-ChristopherNeural", "-2%", "-1Hz"),
+    ("en-US-GuyNeural", "-2%", "-1Hz"),
+]
 
 SCENES = [
     {
@@ -133,19 +135,41 @@ def write_wav_stereo(path: Path, left: np.ndarray, right: np.ndarray) -> None:
         wf.writeframes(pcm.tobytes())
 
 
-async def generate_tts_edge(audio_dir: Path) -> None:
+async def generate_single_scene_tts(scene: dict, out_mp3: Path) -> None:
     import edge_tts
 
-    for scene in SCENES:
+    for attempt in range(4):
+        voice, rate, pitch = VOICES[min(attempt, len(VOICES) - 1)]
+        try:
+            communicate = edge_tts.Communicate(
+                text=scene["script"],
+                voice=voice,
+                rate=rate,
+                pitch=pitch,
+            )
+            await communicate.save(str(out_mp3))
+            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                print(f"[TTS] Generated {out_mp3.name} via edge-tts ({voice})")
+                return
+        except Exception as exc:
+            wait_s = 1.5 * (attempt + 1)
+            print(f"[TTS] Retry {attempt + 1} for {scene['id']} ({voice}) after error: {exc}; sleeping {wait_s:.1f}s")
+            await asyncio.sleep(wait_s)
+
+    # Reliable fallback to gTTS if edge-tts rate-limits runner IP
+    from gtts import gTTS
+
+    print(f"[TTS] Falling back to gTTS for {scene['id']}")
+    tts = gTTS(text=scene["script"], lang="en", tld="com", slow=False)
+    tts.save(str(out_mp3))
+
+
+async def generate_tts_all(audio_dir: Path) -> None:
+    for idx, scene in enumerate(SCENES):
         out_mp3 = audio_dir / f"{scene['id']}.mp3"
-        communicate = edge_tts.Communicate(
-            text=scene["script"],
-            voice=VOICE,
-            rate=VOICE_RATE,
-            pitch=VOICE_PITCH,
-        )
-        await communicate.save(str(out_mp3))
-        print(f"[TTS] Generated {out_mp3.name}")
+        await generate_single_scene_tts(scene, out_mp3)
+        if idx < len(SCENES) - 1:
+            await asyncio.sleep(1.2)
 
 
 def generate_tts_dummy(audio_dir: Path) -> None:
@@ -471,8 +495,8 @@ def main() -> None:
     if args.dry_run_local:
         generate_tts_dummy(audio_dir)
     else:
-        print(f"[Pipeline] Generating keynote voiceover with edge-tts ({VOICE})...")
-        asyncio.run(generate_tts_edge(audio_dir))
+        print("[Pipeline] Generating keynote voiceover with retry & fallback...")
+        asyncio.run(generate_tts_all(audio_dir))
 
     timing_scenes = {}
     cursor = 0
