@@ -1,0 +1,16 @@
+{
+  "fps": 60,
+  "transitionFrames": 20,
+  "totalFrames": 3740,
+  "totalDurationSec": 62.333,
+  "scenes": {
+    "scene-01": { "index": 0, "audioDurationSec": 6.4, "leadFrames": 24, "durationInFrames": 460, "startFrame": 0 },
+    "scene-02": { "index": 1, "audioDurationSec": 6.6, "leadFrames": 20, "durationInFrames": 470, "startFrame": 440 },
+    "scene-03": { "index": 2, "audioDurationSec": 7.8, "leadFrames": 20, "durationInFrames": 540, "startFrame": 890 },
+    "scene-04": { "index": 3, "audioDurationSec": 7.0, "leadFrames": 20, "durationInFrames": 490, "startFrame": 1410 },
+    "scene-05": { "index": 4, "audioDurationSec": 7.2, "leadFrames": 20, "durationInFrames": 500, "startFrame": 1880 },
+    "scene-06": { "index": 5, "audioDurationSec": 7.8, "leadFrames": 20, "durationInFrames": 540, "startFrame": 2360 },
+    "scene-07": { "index": 6, "audioDurationSec": 6.8, "leadFrames": 20, "durationInFrames": 480, "startFrame": 2880 },
+    "scene-08": { "index": 7, "audioDurationSec": 5.6, "leadFrames": 20, "durationInFrames": 400, "startFrame": 3340 }
+  }
+}
