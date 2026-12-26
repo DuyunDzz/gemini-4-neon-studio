@@ -74,7 +74,7 @@ export const Scene06Benchmarks: React.FC = () => {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             });
-            const radius = 56;
+            const radius = 72;
             const circumference = 2 * Math.PI * radius;
             const dashOffset = circumference * (1 - m.pct * ringP);
 
@@ -83,8 +83,8 @@ export const Scene06Benchmarks: React.FC = () => {
                 <GlassCard
                   isHero={m.isHero}
                   style={{
-                    padding: "30px 28px",
-                    height: 430,
+                    padding: "28px 26px",
+                    height: 446,
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -118,26 +118,26 @@ export const Scene06Benchmarks: React.FC = () => {
                   <div
                     style={{
                       position: "relative",
-                      width: 150,
-                      height: 150,
-                      margin: "8px auto",
+                      width: 180,
+                      height: 180,
+                      margin: "4px auto",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
                   >
-                    <svg width="150" height="150" viewBox="0 0 150 150" style={{ transform: "rotate(-90deg)" }}>
+                    <svg width="180" height="180" viewBox="0 0 180 180" style={{ transform: "rotate(-90deg)" }}>
                       <circle
-                        cx="75"
-                        cy="75"
+                        cx="90"
+                        cy="90"
                         r={radius}
                         fill="none"
                         stroke="rgba(255,255,255,0.08)"
                         strokeWidth="10"
                       />
                       <circle
-                        cx="75"
-                        cy="75"
+                        cx="90"
+                        cy="90"
                         r={radius}
                         fill="none"
                         stroke={m.isHero ? theme.colors.hero : theme.colors.violet}
@@ -151,8 +151,9 @@ export const Scene06Benchmarks: React.FC = () => {
                       style={{
                         position: "absolute",
                         fontFamily: theme.fonts.mono,
-                        fontSize: 38,
+                        fontSize: m.suffix ? 31 : 46,
                         fontWeight: 700,
+                        letterSpacing: "-0.02em",
                         color: m.isHero ? theme.colors.hero : theme.colors.text,
                       }}
                     >

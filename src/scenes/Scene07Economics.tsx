@@ -208,28 +208,28 @@ export const Scene07Economics: React.FC = () => {
                   ZERO LONG-CONTEXT PRICE CLIFF
                 </div>
 
-                <svg width="100%" height="106" viewBox="0 0 640 106" style={{ marginTop: 16 }}>
-                  <line x1="16" y1="88" x2="620" y2="88" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+                <svg width="100%" height="118" viewBox="0 0 640 118" style={{ marginTop: 14 }}>
+                  <line x1="16" y1="98" x2="620" y2="98" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
                   <path
-                    d="M 16 64 L 220 64 L 220 22 L 620 22"
+                    d="M 16 74 L 220 74 L 220 30 L 620 30"
                     fill="none"
-                    stroke="rgba(148,163,184,0.35)"
+                    stroke="rgba(148,163,184,0.40)"
                     strokeWidth="2.5"
                     strokeDasharray="6 6"
                   />
-                  <text x="234" y="18" fill="#94A3B8" fontSize="13" fontFamily={theme.fonts.mono}>
+                  <text x="234" y="20" fill="#94A3B8" fontSize="15" fontFamily={theme.fonts.mono}>
                     Typical 272K+ surcharge cliff
                   </text>
                   <line
                     x1="16"
-                    y1="64"
+                    y1="74"
                     x2={16 + 604 * lineDraw}
-                    y2="64"
+                    y2="74"
                     stroke={theme.colors.hero}
                     strokeWidth="4"
                     strokeLinecap="round"
                   />
-                  <text x="415" y="54" fill={theme.colors.hero} fontSize="14" fontWeight="700" fontFamily={theme.fonts.mono}>
+                  <text x="368" y="62" fill={theme.colors.hero} fontSize="16" fontWeight="700" fontFamily={theme.fonts.mono}>
                     Gemini 4 Neon · Flat to 1M
                   </text>
                 </svg>
